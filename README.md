@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next Mobile マイページ (サマーインターン シミュレーション)
 
-## Getting Started
+架空の通信キャリア「Next Mobile」のマイページ（ユーザーポータル）のフロントエンド実装プロジェクトです。
+サマーインターンに向けて、アジャイル開発の1スプリントをシミュレーションして開発されました。
 
-First, run the development server:
+## 使用技術 (Tech Stack)
+
+- **フレームワーク**: [Next.js](https://nextjs.org) (Pages Router)
+- **UIライブラリ**: React, TypeScript
+- **スタイリング**: Vanilla CSS (Glassmorphismデザイン)
+- **アーキテクチャ**: Page-View パターン (URLルーティングとUIコンポーネントの分離)
+
+## 開発環境の立ち上げ方 (Getting Started)
+
+まずは、開発用サーバーを起動します：
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで [http://localhost:3000](http://localhost:3000) にアクセスすると、画面を確認できます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## プロジェクトの構造
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+現場でよく使われるアーキテクチャを採用しています。
 
-## Learn More
+- `src/pages/`: URLのルーティングのみを担当します（例: `pages/details.tsx` は `/details` にマッピングされます）。
+- `src/views/`: 実際の画面のUIとロジックを配置します。
+- `src/components/`: 複数の画面で使い回せる共通部品（ヘッダーやレイアウトなど）を配置します。
+- `src/data/`: バックエンドAPIの代わりとなるダミーデータを配置しています。
 
-To learn more about Next.js, take a look at the following resources:
+## 学び・工夫したこと
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+このリポジトリは、以下のスキルや開発フローを実践したポートフォリオです。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Git/GitHubを活用したチーム開発フロー**
+  - ブランチ運用（`main` と `feature/` ブランチの使い分け）
+  - コミットとPushの基本操作
+  - プルリクエスト（PR）の作成とレビューを通じたマージ
+- **Next.js の基本操作**
+  - ファイルベースルーティングの実装
+  - `next/link` を用いた高速なクライアントサイド画面遷移（SPA）
+- **モダンなアーキテクチャ**
+  - UIとルーティングの責任を分離する Page-View パターンの導入
