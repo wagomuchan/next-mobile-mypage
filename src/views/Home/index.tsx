@@ -1,6 +1,7 @@
 import Head from 'next/head'
 import { Layout } from '@/components/Layout'
 import userData from '@/data/user.json'
+import Link from 'next/link'
 
 export default function Home() {
   const { currentPlan, billing } = userData;
@@ -34,9 +35,9 @@ export default function Home() {
             <span>残り: {(currentPlan.dataLimit - currentPlan.dataUsed).toFixed(1)} GB</span>
           </div>
 
-          <button className="primary-button" onClick={() => alert("詳細ページへの遷移を実装しましょう！")}>
+          <Link href="/details" className="primary-button">
             利用内訳を見る
-          </button>
+          </Link>
         </section>
 
         {/* 料金情報カード */}
