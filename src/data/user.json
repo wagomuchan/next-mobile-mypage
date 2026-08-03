@@ -1,0 +1,15 @@
+{
+  "id": "U123456",
+  "name": "上川 佳花",
+  "currentPlan": {
+    "name": "Next Giga 50",
+    "price": 4980,
+    "dataLimit": 50,
+    "dataUsed": 42.5
+  },
+  "billing": {
+    "month": 8,
+    "totalAmount": 5500,
+    "paymentStatus": "Paid"
+  }
+}
